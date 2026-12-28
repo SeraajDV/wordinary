@@ -4,7 +4,7 @@ import { v } from "convex/values";
 import { describe, expect, it, vi } from "vitest";
 import { api } from "../convex/_generated/api";
 import schema from "../convex/schema";
-import { audioUrl, isDictionaryEntry, nextRandomWord, normalizeWord, safeNext, wordPath } from "../lib/dictionary";
+import { audioUrl, isDictionaryEntry, nextRandomWord, normalizeWord, readDictionaryResponse, safeNext, wordPath } from "../lib/dictionary";
 
 vi.mock("@convex-dev/auth/server", () => ({
   getAuthUserId: async (ctx: { auth: { getUserIdentity: () => Promise<{ subject: string } | null> } }) => (await ctx.auth.getUserIdentity())?.subject ?? null,
@@ -32,6 +32,11 @@ describe("dictionary helpers", () => {
   it("accepts optional dictionary data and rejects invalid entries", () => {
     expect(isDictionaryEntry({ word: "hello", meanings: [{ partOfSpeech: "noun", definitions: [{ definition: "A greeting." }] }] })).toBe(true);
     expect(isDictionaryEntry({ word: "hello", meanings: [{ partOfSpeech: "noun", definitions: [{}] }] })).toBe(false);
+  });
+  it("handles dictionary results and missing words consistently", async () => {
+    const entry = { word: "hello", meanings: [] };
+    expect(await readDictionaryResponse(new Response(JSON.stringify([entry]), { status: 200 }))).toEqual([entry]);
+    expect(await readDictionaryResponse(new Response(null, { status: 404 }))).toEqual([]);
   });
 });
 

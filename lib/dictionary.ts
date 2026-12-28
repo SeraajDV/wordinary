@@ -61,9 +61,16 @@ export function isDictionaryEntry(value: unknown): value is DictionaryEntry {
 }
 
 export async function lookupWord(word: string): Promise<DictionaryEntry[]> {
-  const response = await fetch(dictionaryUrl(word), { next: { revalidate: 3600 } });
+  const response = await fetch(dictionaryUrl(word), { next: { revalidate: 3600 }, headers: { Accept: "application/json", "User-Agent": "Wordinary/1.0" } });
+  return readDictionaryResponse(response);
+}
+
+export async function readDictionaryResponse(response: Response): Promise<DictionaryEntry[]> {
   if (response.status === 404) return [];
-  if (!response.ok) throw new Error("The dictionary is unavailable right now. Please try again.");
+  if (!response.ok) {
+    console.error("Dictionary API lookup failed", response.status);
+    throw new Error("The dictionary is unavailable right now. Please try again.");
+  }
   const data: unknown = await response.json();
   if (!Array.isArray(data) || !data.every(isDictionaryEntry)) throw new Error("The dictionary returned an unexpected response.");
   return data;

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useEffect, useState } from "react";
 import { api } from "@/convex/_generated/api";
-import { audioUrl, type DictionaryEntry, normalizeWord, wordPath } from "@/lib/dictionary";
+import { audioUrl, dictionaryUrl, type DictionaryEntry, normalizeWord, readDictionaryResponse, wordPath } from "@/lib/dictionary";
 
 export function useDictionary(word: string, enabled = true) {
   const [result, setResult] = useState<{ word: string; entries?: DictionaryEntry[]; error?: string; missing?: boolean } | null>(null);
@@ -15,6 +15,13 @@ export function useDictionary(word: string, enabled = true) {
     const controller = new AbortController();
     fetch(`/api/dictionary/${encodeURIComponent(normalizeWord(word))}`, { signal: controller.signal })
       .then(async (response) => {
+        if ([429, 502, 503, 504].includes(response.status)) {
+          const direct = await fetch(dictionaryUrl(word), { signal: controller.signal });
+          const entries = await readDictionaryResponse(direct);
+          if (!entries.length) setResult({ word, missing: true });
+          else setResult({ word, entries });
+          return;
+        }
         if (response.status === 404) { setResult({ word, missing: true }); return; }
         if (!response.ok) { const data = await response.json(); throw new Error(data.error ?? "Could not load this word."); }
         setResult({ word, entries: await response.json() });
