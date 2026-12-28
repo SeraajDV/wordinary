@@ -4,7 +4,7 @@ import { v } from "convex/values";
 import { describe, expect, it, vi } from "vitest";
 import { api } from "../convex/_generated/api";
 import schema from "../convex/schema";
-import { audioUrl, isDictionaryEntry, nextRandomWord, normalizeWord, readDictionaryResponse, safeNext, wordPath } from "../lib/dictionary";
+import { audioUrl, isDictionaryEntry, nextRandomWord, normalizeWord, readDictionaryResponse, safeNext, shuffleReelWords, wordPath } from "../lib/dictionary";
 
 vi.mock("@convex-dev/auth/server", () => ({
   getAuthUserId: async (ctx: { auth: { getUserIdentity: () => Promise<{ subject: string } | null> } }) => (await ctx.auth.getUserIdentity())?.subject ?? null,
@@ -37,6 +37,16 @@ describe("dictionary helpers", () => {
     const entry = { word: "hello", meanings: [] };
     expect(await readDictionaryResponse(new Response(JSON.stringify([entry]), { status: 200 }))).toEqual([entry]);
     expect(await readDictionaryResponse(new Response(null, { status: 404 }))).toEqual([]);
+  });
+  it("shuffles reels without losing words or repeating the previous first word", () => {
+    const words = ["hello", "world", "curious", "hello"];
+    const shuffled = shuffleReelWords(words, undefined, () => 0);
+    expect(shuffled).toEqual(["world", "curious", "hello"]);
+    expect(shuffleReelWords(words, shuffled, () => 0)[0]).not.toBe(shuffled[0]);
+    expect(new Set(shuffleReelWords(words, shuffled))).toEqual(new Set(["hello", "world", "curious"]));
+    expect(words).toEqual(["hello", "world", "curious", "hello"]);
+    expect(shuffleReelWords([])).toEqual([]);
+    expect(shuffleReelWords(["hello"], ["hello"])).toEqual(["hello"]);
   });
 });
 

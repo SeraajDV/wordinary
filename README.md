@@ -11,7 +11,7 @@
 | Feature | What you can do |
 | --- | --- |
 | Home and dictionary | Search for an English word, jump to a random word, or open a shareable entry. Entries show available meanings, examples, synonyms, antonyms, phonetics, pronunciation audio, and origin information. |
-| Word reels | Discover words in a vertical, swipeable feed with desktop scrolling, previous/next controls, and arrow-key navigation. Open a detail sheet or the full entry. Reels are word cards, not videos. |
+| Word reels | Discover words in a vertical, swipeable feed with desktop scrolling, previous/next controls, and arrow-key navigation. The order changes each time you revisit; open a detail sheet or the full entry. Reels are word cards, not videos. |
 | Likes, favorites, and notes | Sign in to like or favorite a word and write a personal definition or note on the Favorites page. Notes are private; each user can like or favorite a word once. |
 | Sharing | Share a public word link without signing in. The app uses native sharing when available and falls back to copying the link. |
 | Community definitions | Browse user-generated definitions or sign in to submit one, optionally with a part of speech and example. Definitions with the same spelling are grouped together and are separate from dictionary data. |

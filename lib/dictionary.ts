@@ -44,6 +44,19 @@ export function nextRandomWord(current?: string) {
   return options[Math.floor(Math.random() * options.length)] ?? "serendipity";
 }
 
+export function shuffleReelWords(words: readonly string[], previous?: readonly string[], random = Math.random) {
+  const shuffled = [...new Set(words)];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const target = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[target]] = [shuffled[target], shuffled[index]];
+  }
+  if (shuffled.length > 1 && shuffled[0] === previous?.[0]) {
+    const target = 1 + Math.floor(random() * (shuffled.length - 1));
+    [shuffled[0], shuffled[target]] = [shuffled[target], shuffled[0]];
+  }
+  return shuffled;
+}
+
 export function dictionaryUrl(word: string) {
   return `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(normalizeWord(word))}`;
 }
