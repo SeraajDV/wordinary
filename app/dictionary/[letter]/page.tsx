@@ -23,7 +23,7 @@ export default async function LetterPage({ params, searchParams }: {
     <h1>{letter.toUpperCase()}<span>.</span></h1>
     <nav className="filters letter-strip" aria-label="Jump to a letter"><div>{alphabet.map((item) => <Link key={item} href={`/dictionary/${item}`} className={item === letter ? "pill active" : "pill"} aria-current={item === letter ? "page" : undefined}>{item.toUpperCase()}</Link>)}</div></nav>
     <section className="section">
-      {visible.length ? <div className="word-grid">{visible.map((word) => <div className="word-tile" key={word}><strong><WordLink word={word}/></strong></div>)}</div>
+      {visible.length ? <div className="word-grid dict-grid">{visible.map((word) => <div className="word-tile" key={word}><strong><WordLink word={word}/></strong></div>)}</div>
         : <Empty title={failed ? "The word list is unavailable." : "No words found."} text={failed ? "Please try again in a moment." : "Try another letter."}/>}
     </section>
     {pages > 1 && <div className="filters pager">
