@@ -2,7 +2,7 @@
 
 <img src="public/wordinary.svg" alt="Wordinary logo" width="96" height="96">
 
-**Live app:** [wordinary-six.vercel.app](https://wordinary-six.vercel.app)
+**Live app:** [wordinary-dictionary.vercel.app](https://wordinary-dictionary.vercel.app)
 
 **Make words extraordinary.** Wordinary is a mobile-first, desktop-friendly English dictionary that combines reference material with social word discovery. Browse, search, and share without an account; sign in to save words and contribute.
 
