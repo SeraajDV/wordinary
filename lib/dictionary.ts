@@ -89,6 +89,23 @@ export async function readDictionaryResponse(response: Response): Promise<Dictio
   return data;
 }
 
+export const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
+export const DICTIONARY_PAGE_SIZE = 120;
+
+export function cleanWordList(words: unknown, letter: string) {
+  if (!Array.isArray(words)) return [];
+  const found = words.map((item) => (item && typeof item === "object" ? (item as { word?: unknown }).word : undefined))
+    .filter((word): word is string => typeof word === "string" && /^[a-z]+$/.test(word) && word.startsWith(letter) && word.length > 1);
+  return [...new Set(found)].sort();
+}
+
+// The Free Dictionary API has no browse endpoint, so word lists come from Datamuse.
+export async function listWordsByLetter(letter: string): Promise<string[]> {
+  const response = await fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(letter)}*&max=1000`, { next: { revalidate: 86400 }, headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error("The word list is unavailable right now.");
+  return cleanWordList(await response.json(), letter);
+}
+
 export function safeNext(next?: string | null) {
   return next?.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/";
 }

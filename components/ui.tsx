@@ -20,16 +20,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, [light]);
   const toggleTheme = () => { localStorage.setItem("wordinary-theme", light ? "dark" : "light"); window.dispatchEvent(new Event("wordinary-theme")); };
   const links = [
-    ["/", "Home", "⌂"], ["/reels", "Reels", "▤"], ["/trends", "Trends", "↗"],
+    ["/", "Home", "⌂"], ["/reels", "Reels", "▤"], ["/trends", "Trends", "↗"], ["/dictionary", "Dictionary", "✎"],
     ["/community", "Community", "✳"], ["/favorites", "Favorites", "☆"],
   ];
+  const isActive = (href: string) => pathname === href || (href === "/dictionary" && pathname.startsWith("/dictionary/"));
   return (
     <div className="shell">
       <aside className="sidebar">
         <Link href="/" className="logo" aria-label="Wordinary home">Wordinary<span>.</span></Link>
         <p className="tagline">WORDS WORTH KNOWING.</p>
         <nav aria-label="Main navigation">{links.map(([href, name, icon]) => (
-          <Link key={href} href={href} className={pathname === href ? "nav-link active" : "nav-link"} aria-current={pathname === href ? "page" : undefined}><span aria-hidden="true">{icon}</span>{name}</Link>
+          <Link key={href} href={href} className={isActive(href) ? "nav-link active" : "nav-link"} aria-current={isActive(href) ? "page" : undefined}><span aria-hidden="true">{icon}</span>{name}</Link>
         ))}</nav>
         <div className="sidebar-bottom">
           <button className="quiet" onClick={toggleTheme}>{light ? "☾ Dark mode" : "☀ Light mode"}</button>
@@ -42,7 +43,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
         <footer className="footer">Made for curious minds. <a href="https://dictionaryapi.dev/" target="_blank" rel="noreferrer">Dictionary data by Free Dictionary API ↗</a></footer>
       </div>
-      <nav className="bottom-nav" aria-label="Mobile navigation">{links.map(([href, name, icon]) => <Link href={href} key={href} className={pathname === href ? "active" : ""} aria-current={pathname === href ? "page" : undefined}><span aria-hidden="true">{icon}</span><small>{name}</small></Link>)}</nav>
+      <nav className="bottom-nav" aria-label="Mobile navigation">{links.map(([href, name, icon]) => <Link href={href} key={href} className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined}><span aria-hidden="true">{icon}</span><small>{name}</small></Link>)}</nav>
     </div>
   );
 }
